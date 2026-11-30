@@ -1,5 +1,5 @@
 :root {
-  --paper: #e9e1cb;
+  --paper: #e1c4a6;
   --ink: #2a2419;
   --ink-rgb: 42, 36, 25;
   --shadow-rgb: 0, 0, 0;
@@ -82,7 +82,7 @@ body[data-theme="custom"] {
   --ink-soft: var(--custom-ink-soft, #4a4230);
   --ink-hover: var(--custom-ink-hover, #3d362a);
   --scrim: rgba(var(--shadow-rgb), 0.22);
-  --paper: var(--custom-paper, #e9e1cb);
+  --paper: var(--custom-paper, #e1c4a6);
   --ink: var(--custom-ink, #2a2419);
   --ink-rgb: var(--custom-ink-rgb, 42, 36, 25);
 }
@@ -92,7 +92,7 @@ body[data-theme^="saved-"] {
   --ink-soft: var(--theme-ink-soft, #4a4230);
   --ink-hover: var(--theme-ink-hover, #3d362a);
   --scrim: rgba(var(--shadow-rgb), 0.22);
-  --paper: var(--theme-paper, #e9e1cb);
+  --paper: var(--theme-paper, #e1c4a6);
   --ink: var(--theme-ink, #2a2419);
   --ink-rgb: var(--theme-ink-rgb, 42, 36, 25);
 }
