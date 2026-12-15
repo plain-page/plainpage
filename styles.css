@@ -16,8 +16,8 @@
   --body-font: "Newsreader", Georgia, serif;
   --title-font: "Newsreader", Georgia, serif;
   --author-font: "Newsreader", Georgia, serif;
-  --cover-noise: url("textures/diagonal-cover-overlay.png");
-  --noise-bg: url("textures/diagonal-noise.png");
+  --cover-noise: url("textures/diagonal-noise-light.png");
+  --noise-bg: url("textures/diagonal-noise-light.png");
   --noise-light: url("textures/diagonal-noise-light.png");
   --shadow-panel: 0 0 48px rgba(var(--shadow-rgb), 0.5);
   --shadow-modal:
@@ -3980,9 +3980,6 @@ body[data-ui-font] .toc-tip {
   width: 32px;
   height: 48px;
   background-color: var(--ink);
-  background-image: var(--noise-light);
-  background-size: var(--tex-size, 100px) var(--tex-size, 100px);
-  background-position: center;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
   pointer-events: none;
   z-index: 2;
@@ -4544,9 +4541,6 @@ body[data-ui-font] .library-tile .progress-ribbon::after {
   position: absolute;
   inset: 0;
   background-color: var(--ink);
-  background-image: var(--noise-light);
-  background-size: var(--tex-size, 100px) var(--tex-size, 100px);
-  background-position: center;
   transform: scaleX(-1);
 }
 :where(button) {
@@ -4583,35 +4577,16 @@ button:not(
   --face: var(--paper);
   --edge-tex: var(--noise-light);
   --face-tex: var(--noise-bg);
-  --o: 4px;
+  --o: 6px;
   overflow: visible;
   border: 1px solid var(--edge);
+  box-shadow: var(--o) var(--o) 0 0 var(--edge);
 
   .selection-bar-inner & {
     --edge: var(--paper);
     --face: var(--ink);
     --edge-tex: var(--noise-bg);
     --face-tex: var(--noise-light);
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    pointer-events: none;
-    background-color: var(--edge);
-    background-image: var(--edge-tex);
-    background-size: var(--tex-size, 100px) var(--tex-size, 100px);
-    background-position: center;
-    transform: translate(var(--o), var(--o));
-    clip-path: polygon(
-      calc(100% - var(--o)) 0,
-      100% 0,
-      100% 100%,
-      0 100%,
-      0 calc(100% - var(--o)),
-      calc(100% - var(--o)) calc(100% - var(--o))
-    );
   }
 
   &:is(:hover, :focus-visible) {
@@ -4632,7 +4607,7 @@ button:not(
   }
 
   &:active {
-    --o: 1px;
+    --o: 3px;
     translate: 3px 3px;
   }
 }
@@ -4640,24 +4615,5 @@ button:not(
   position: relative;
   z-index: 1;
   overflow: visible;
-}
-.toggle-group .toggle-btn:not(.is-selected):hover::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  --o: 4px;
-  background-color: var(--ink);
-  background-image: var(--noise-light);
-  background-size: var(--tex-size, 100px) var(--tex-size, 100px);
-  background-position: center;
-  transform: translate(4px, 4px);
-  clip-path: polygon(
-    calc(100% - var(--o)) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 calc(100% - var(--o)),
-    calc(100% - var(--o)) calc(100% - var(--o))
-  );
+  box-shadow: 6px 6px 0 0 var(--ink);
 }
