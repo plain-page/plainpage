@@ -4617,3 +4617,75 @@ button:not(
   overflow: visible;
   box-shadow: 6px 6px 0 0 var(--ink);
 }
+
+/* --- book info: action buttons (same look as other buttons via global button rule) --- */
+.book-info-action-btn{appearance:none;background:transparent;font-family:system-ui,sans-serif;font-size:calc(0.72rem * var(--ui-scale, 1));letter-spacing:.02em;color:var(--ink);cursor:pointer;padding:5px 12px;border-radius:0}
+.book-info-action-btn:disabled{opacity:.5;cursor:default}
+.book-info-fetch{gap:14px;margin-top:14px}
+.book-info-cover-actions{justify-content:center;margin-top:14px}
+.book-info-cover-wrap{margin-bottom:6px}
+/* cover is only clickable while editing */
+.book-info-modal:not(.is-editing) .book-info-cover{cursor:default;pointer-events:none}
+/* title/author edit fields: no outline */
+html body .book-info-title-input,html body .book-info-title-input:focus,html body .book-info-title-input:focus-visible{outline:none !important;box-shadow:none !important}
+/* circular close buttons (macOS style) */
+html body :is(.book-info-close,.footnote-popup-close,.selection-bar-cancel){
+ display:inline-flex !important;align-items:center;justify-content:center;flex-shrink:0;
+ width:14px !important;height:14px !important;min-width:0;padding:0 !important;border:0 !important;border-radius:50% !important;
+ font-size:0 !important;line-height:1;box-shadow:none !important;translate:none !important;
+ background:var(--ink) !important;background-image:none !important;color:transparent !important;opacity:1 !important;transition:background .15s}
+html body :is(.book-info-close,.footnote-popup-close,.selection-bar-cancel)::after{
+ content:"\00d7";font-family:system-ui,sans-serif;font-size:11px;line-height:1;color:var(--paper);opacity:0;transition:opacity .15s}
+html body :is(.book-info-close,.footnote-popup-close,.selection-bar-cancel):is(:hover,:focus-visible){background:var(--ink) !important}
+html body :is(.book-info-close,.footnote-popup-close,.selection-bar-cancel):is(:hover,:focus-visible)::after{opacity:1}
+/* on the dark selection bar, invert */
+html body .selection-bar-cancel{background:var(--paper) !important}
+html body .selection-bar-cancel::after{color:var(--ink)}
+html body .selection-bar-cancel:is(:hover,:focus-visible){background:var(--paper) !important}
+.book-info-close{top:16px;right:16px}
+
+.book-info-danger{gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.book-info-fetch{margin-top:16px}
+.book-info-fetch .book-info-action-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 16px}
+.book-info-fetch .book-info-action-btn svg{display:block}
+
+/* side panels: no close button */
+.settings-close,.search-header .search-close{display:none !important}
+/* equal sizing for the three buttons by delete */
+html body .book-info-danger :is(.book-info-action-btn,.book-info-delete-btn){padding:6px 14px !important;font-size:calc(0.72rem * var(--ui-scale, 1));line-height:1.2;letter-spacing:.02em;font-family:system-ui,sans-serif;color:var(--ink);border-radius:0}
+/* square play button */
+
+
+/* toolbar position */
+html body[data-toolbar-pos="right"] .hover-zone{left:auto;right:0}
+html body[data-toolbar-pos="right"] .toolbar-fade{left:auto;right:0;-webkit-mask-image:linear-gradient(to left,#000 0,#000 60%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 60%,transparent 100%)}
+html body[data-toolbar-pos="right"] .toolbar{left:auto;right:0;transform:translateX(80px)}
+html body[data-toolbar-pos="top"] .hover-zone,html body[data-toolbar-pos="bottom"] .hover-zone{left:0;right:0;width:auto;height:56px}
+html body[data-toolbar-pos="top"] .hover-zone{top:0;bottom:auto}
+html body[data-toolbar-pos="bottom"] .hover-zone{top:auto;bottom:0}
+html body[data-toolbar-pos="top"] .toolbar-fade,html body[data-toolbar-pos="bottom"] .toolbar-fade{left:0;right:0;width:auto;height:130px}
+html body[data-toolbar-pos="top"] .toolbar-fade{top:0;bottom:auto;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 60%,transparent 100%)}
+html body[data-toolbar-pos="bottom"] .toolbar-fade{top:auto;bottom:0;-webkit-mask-image:linear-gradient(to top,#000 0,#000 60%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 60%,transparent 100%)}
+html body[data-toolbar-pos="top"] .toolbar,html body[data-toolbar-pos="bottom"] .toolbar{left:0;right:0;flex-direction:row;padding:20px 0}
+html body[data-toolbar-pos="top"] .toolbar{top:0;bottom:auto;transform:translateY(-80px)}
+html body[data-toolbar-pos="bottom"] .toolbar{top:auto;bottom:0;transform:translateY(80px)}
+html body[data-toolbar-pos="top"] .toolbar-group,html body[data-toolbar-pos="bottom"] .toolbar-group{flex-direction:row}
+html body[data-toolbar-pos] .hover-zone:hover .toolbar,html body[data-toolbar-pos] .toolbar.is-visible{transform:none}
+
+/* panels follow toolbar position */
+html body[data-toolbar-pos="right"] :is(.sidebar,.search-panel,.settings-panel){left:auto;right:0;border-right:none;border-left:2px solid var(--ink);transform:translateX(100%)}
+html body[data-toolbar-pos="right"] :is(.sidebar,.search-panel,.settings-panel).is-open{transform:translateX(0)}
+html body:is([data-toolbar-pos="top"],[data-toolbar-pos="bottom"]) :is(.search-panel,#settingsPanel){left:auto;right:0;border-right:none;border-left:2px solid var(--ink);transform:translateX(100%)}
+html body:is([data-toolbar-pos="top"],[data-toolbar-pos="bottom"]) :is(.search-panel,#settingsPanel).is-open{transform:translateX(0)}
+
+/* settings toggles: diagonal hatch on hover instead of offset shadow */
+html body .toggle-group .toggle-btn:not(.is-selected):is(:hover,:focus-visible){
+ box-shadow:none !important;translate:none !important;transform:none !important;
+ background-color:transparent !important;
+ background-image:radial-gradient(circle,rgba(var(--ink-rgb),.55) 0.7px,transparent 1.1px),radial-gradient(circle,rgba(var(--ink-rgb),.55) 0.7px,transparent 1.1px) !important;
+ background-size:4px 4px !important;background-position:0 0,2px 2px !important;
+ color:var(--ink) !important;border-color:var(--ink) !important}
+
+/* disabled (e.g. "fetching…") keeps the styled border + shadow */
+html body .book-info-action-btn:disabled{border:1px solid var(--ink);box-shadow:6px 6px 0 0 var(--ink);overflow:visible;opacity:1;color:rgba(var(--ink-rgb),.6);cursor:default;background:transparent}
+
